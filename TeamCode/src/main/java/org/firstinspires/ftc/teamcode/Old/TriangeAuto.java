@@ -1,4 +1,4 @@
-package org.firstinspires.ftc.teamcode.autos.REV;
+package org.firstinspires.ftc.teamcode.Old;
 
 import com.qualcomm.robotcore.eventloop.opmode.Autonomous;
 import com.qualcomm.robotcore.eventloop.opmode.LinearOpMode;
@@ -6,7 +6,7 @@ import com.qualcomm.robotcore.hardware.DcMotor;
 import com.qualcomm.robotcore.hardware.DcMotorSimple;
 
 @Autonomous
-public class TriangeAuto_Master extends LinearOpMode {
+public class TriangeAuto extends LinearOpMode {
     private DcMotor leftDrive;
     private DcMotor rightDrive;
 
@@ -18,10 +18,10 @@ public class TriangeAuto_Master extends LinearOpMode {
         rightDrive.setDirection(DcMotorSimple.Direction.REVERSE);
         waitForStart();
 
-        rightDrive.setPower(0.65);
+        rightDrive.setPower(1);
         leftDrive.setPower(1);
 
-        sleep(1000);
+        sleep(500);
         leftDrive.setPower(0);
         rightDrive.setPower(0);
     }

@@ -1,4 +1,4 @@
-package org.firstinspires.ftc.teamcode.autos.REV;  //Package for autos
+package org.firstinspires.ftc.teamcode.Old.autos.REV;  //Package for autos
 
 //Imports
 import com.qualcomm.robotcore.eventloop.opmode.Autonomous;    //It is a auto

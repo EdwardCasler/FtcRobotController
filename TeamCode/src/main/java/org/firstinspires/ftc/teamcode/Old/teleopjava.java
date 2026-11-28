@@ -1,9 +1,8 @@
-package org.firstinspires.ftc.teamcode;
+package org.firstinspires.ftc.teamcode.Old;
 
 import com.qualcomm.robotcore.eventloop.opmode.LinearOpMode;
 import com.qualcomm.robotcore.eventloop.opmode.TeleOp;
 import com.qualcomm.robotcore.hardware.DcMotor;
-import com.qualcomm.robotcore.hardware.DcMotorSimple;
 import com.qualcomm.robotcore.hardware.CRServo;
 import com.qualcomm.robotcore.hardware.I2cDeviceSynch; // Uncomment if using generic I2C
 
@@ -19,6 +18,7 @@ public class teleopjava extends LinearOpMode {
     // Mechanism Motors
     private DcMotor intake = null;
     private DcMotor fly = null;
+    private DcMotor transfer = null;
 
     // Continuous Rotation Servos
     private CRServo s1 = null;
@@ -40,6 +40,7 @@ public class teleopjava extends LinearOpMode {
 
         intake = hardwareMap.get(DcMotor.class, "intake");
         fly = hardwareMap.get(DcMotor.class, "fly");
+        transfer = hardwareMap.get(DcMotor.class, "transfer");
 
         s1 = hardwareMap.get(CRServo.class, "s1");
         s2 = hardwareMap.get(CRServo.class, "s2");
@@ -56,12 +57,14 @@ public class teleopjava extends LinearOpMode {
 
         intake.setDirection(DcMotor.Direction.FORWARD);
         fly.setDirection(DcMotor.Direction.FORWARD);
+        transfer.setDirection(DcMotor.Direction.FORWARD);
 
         // Optional: Set zero power behavior to BRAKE for better control
         fl.setZeroPowerBehavior(DcMotor.ZeroPowerBehavior.BRAKE);
         fr.setZeroPowerBehavior(DcMotor.ZeroPowerBehavior.BRAKE);
         bl.setZeroPowerBehavior(DcMotor.ZeroPowerBehavior.BRAKE);
         br.setZeroPowerBehavior(DcMotor.ZeroPowerBehavior.BRAKE);
+        transfer.setZeroPowerBehavior(DcMotor.ZeroPowerBehavior.BRAKE);
 
         telemetry.addData("Status", "Initialized. Waiting for Start.");
         telemetry.update();
@@ -99,9 +102,18 @@ public class teleopjava extends LinearOpMode {
 
             // Right Bumper runs flywheel
             if (gamepad1.right_bumper) {
-                fly.setPower(1.0);
+                fly.setPower(0.72);
             } else {
                 fly.setPower(0.0);
+            }
+
+            // --- 4b. TRANSFER (Y = forward, B = reverse) ---
+            // Holding 'Y' runs the transfer motor (moves artifacts from intake to launcher)
+            // Holding 'B' runs it in reverse to clear jams
+            if (gamepad1.y) {
+                transfer.setPower(1.0);
+            }  else {
+                transfer.setPower(0.0);
             }
 
             // --- 5. FRONT CONTINUOUS ROTATION SERVOS (A BUTTON) ---
